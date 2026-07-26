@@ -1,0 +1,118 @@
+{
+  "menu": {
+    "home": "Home",
+    "ecosystem": "Ecosystem",
+    "medical_team": "Medical Team",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "login_button": "Sign In"
+  },
+  "hero_title": "Your Medical Transformation, All-Inclusive.",
+  "hero_subtitle": "Elite surgeons, luxury destination recovery, and fully automated logistics. We take care of absolutely everything.",
+  "hero_cta": "Schedule Free Evaluation",
+  "trustbar": {
+    "jci": "JCI Accredited",
+    "iso": "ISO 9001 Certified",
+    "surgeons": "Top Elite Surgeons",
+    "premium": "Premium Care"
+  },
+  "howitworks": {
+    "title": "Your Medical Journey, Perfectly Orchestrated",
+    "step1": {
+      "title": "Planning & Flights",
+      "desc": "Complete management of itineraries and transfers."
+    },
+    "step2": {
+      "title": "VIP Reception & Hotel",
+      "desc": "5-star accommodation for your comfort."
+    },
+    "step3": {
+      "title": "Medical Procedure",
+      "desc": "Top surgeons and accredited clinics."
+    },
+    "step4": {
+      "title": "Recovery & 24/7 Monitoring",
+      "desc": "Constant care throughout your stay."
+    }
+  },
+  "medicalTeam": {
+    "title": "World-Class Surgeons",
+    "certified": "Board Certified",
+    "doc1": {
+      "name": "Dr. Alejandro Posada",
+      "spec": "Advanced Plastic Surgery"
+    },
+    "doc2": {
+      "name": "Dr. Sofía Reyes",
+      "spec": "Aesthetic Dentistry"
+    },
+    "doc3": {
+      "name": "Dr. Carlos Mendoza",
+      "spec": "Facial Rejuvenation"
+    }
+  },
+  "testimonials": {
+    "title": "Stories of Transformation",
+    "test1": {
+      "text": "An unparalleled experience. The care was top-notch and the results exceeded my expectations.",
+      "country": "🇺🇸 USA",
+      "author": "Sarah J."
+    },
+    "test2": {
+      "text": "The 24/7 support and the quality of the clinic gave me all the peace of mind I needed.",
+      "country": "🇪🇸 ESP",
+      "author": "Laura M."
+    },
+    "test3": {
+      "text": "They literally organized everything. From the flight to my recovery, I felt like I was in a luxury resort.",
+      "country": "🇨🇦 CAN",
+      "author": "Michael B."
+    }
+  },
+  "allinclusive": {
+    "title": "360° VIP Experience",
+    "subtitle": "From the moment you leave home until your full recovery, we orchestrate every detail.",
+    "p1_title": "Airline Tickets",
+    "p1_desc": "Flight management in first class or main cabin according to your preference.",
+    "p2_title": "Private Transportation",
+    "p2_desc": "Airport-hotel-clinic transfers in high-end vehicles with a private chauffeur.",
+    "p3_title": "5-Star Accommodation",
+    "p3_desc": "Partnerships with the finest hotels and recovery suites in the city.",
+    "p4_title": "24/7 Private Nursing",
+    "p4_desc": "Dedicated medical personnel by your side monitoring your recovery at all times.",
+    "p5_title": "Specialized Nutrition",
+    "p5_desc": "Pre and post-operative menu designed by nutritionists and delivered to your room."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "q1": "How does the free evaluation work?",
+    "a1": "Our specialists review your case through a secure teleconsultation to determine feasibility and deliver a personalized proposal.",
+    "q2": "What happens if my flight is delayed?",
+    "a2": "Our logistics team monitors your itinerary in real time to adjust transfers and receptions without extra cost or stress.",
+    "q3": "Can I travel with a companion?",
+    "a3": "Yes, all of our accommodation and transfer packages can be seamlessly adapted to include a companion at all times.",
+    "q4": "How are payments handled?",
+    "a4": "We accept international wire transfers and credit cards with top-tier encrypted security and flexible payment options."
+  },
+  "leadmagnet": {
+    "title": "Still in the research phase?",
+    "subtitle": "Download our Free Guide: Everything you need to know before planning your luxury medical tourism in Colombia.",
+    "placeholder": "Your VIP email address...",
+    "button": "Download Guide",
+    "success": "Guide sent successfully! Check your inbox."
+  },
+  "finalcta": {
+    "title": "Ready to take the first step towards your new self?",
+    "subtitle": "Schedule your free evaluation today.",
+    "urgency": "Limited spots available for surgeries this month."
+  },
+  "footer": {
+    "about": "High-tier VIP medical tourism. Elite surgery, luxury accommodation, and seamless logistics.",
+    "quick_links": "Quick Links",
+    "legal": "Legal",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "contact": "Contact",
+    "copyright": "© 2026 AURA Medical Tourism. All rights reserved."
+  }
+}

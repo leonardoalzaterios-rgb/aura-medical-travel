@@ -1,0 +1,118 @@
+{
+  "menu": {
+    "home": "Inicio",
+    "ecosystem": "El Ecosistema",
+    "medical_team": "Equipo Médico",
+    "testimonials": "Testimonios",
+    "contact": "Contacto",
+    "login_button": "Iniciar Sesión"
+  },
+  "hero_title": "Tu Transformación Médica, Todo Incluido.",
+  "hero_subtitle": "Cirujanos de élite, recuperación en destinos de lujo y logística totalmente automatizada. Nosotros nos encargamos absolutamente de todo.",
+  "hero_cta": "Agendar Valoración Gratuita",
+  "trustbar": {
+    "jci": "Acreditación JCI",
+    "iso": "Certificación ISO 9001",
+    "surgeons": "Cirujanos de Élite",
+    "premium": "Atención Premium"
+  },
+  "howitworks": {
+    "title": "Tu Viaje Médico, Orquestado a la Perfección",
+    "step1": {
+      "title": "Planeación & Vuelos",
+      "desc": "Gestión completa de itinerarios y traslados."
+    },
+    "step2": {
+      "title": "Recepción VIP & Hotel",
+      "desc": "Hospedaje 5 estrellas para tu confort."
+    },
+    "step3": {
+      "title": "Procedimiento Médico",
+      "desc": "Cirujanos top y clínicas acreditadas."
+    },
+    "step4": {
+      "title": "Recuperación & Monitoreo 24/7",
+      "desc": "Cuidado constante durante toda tu estadía."
+    }
+  },
+  "medicalTeam": {
+    "title": "Cirujanos de Clase Mundial",
+    "certified": "Board Certified",
+    "doc1": {
+      "name": "Dr. Alejandro Posada",
+      "spec": "Cirugía Plástica Avanzada"
+    },
+    "doc2": {
+      "name": "Dra. Sofía Reyes",
+      "spec": "Odontología Estética"
+    },
+    "doc3": {
+      "name": "Dr. Carlos Mendoza",
+      "spec": "Rejuvenecimiento Facial"
+    }
+  },
+  "testimonials": {
+    "title": "Historias de Transformación",
+    "test1": {
+      "text": "Una experiencia inigualable. La atención fue de primer nivel y los resultados superaron mis expectativas.",
+      "country": "🇺🇸 USA",
+      "author": "Sarah J."
+    },
+    "test2": {
+      "text": "El acompañamiento 24/7 y la calidad de la clínica me dieron toda la tranquilidad que necesitaba.",
+      "country": "🇪🇸 ESP",
+      "author": "Laura M."
+    },
+    "test3": {
+      "text": "Literalmente organizaron todo. Desde el vuelo hasta mi recuperación, me sentí en un resort de lujo.",
+      "country": "🇨🇦 CAN",
+      "author": "Michael B."
+    }
+  },
+  "allinclusive": {
+    "title": "Experiencia VIP 360°",
+    "subtitle": "Desde que sales de casa hasta tu recuperación total, nosotros orquestamos cada detalle.",
+    "p1_title": "Tiquetes Aéreos",
+    "p1_desc": "Gestión de vuelos en primera clase o cabina principal según tu preferencia.",
+    "p2_title": "Transporte Privado",
+    "p2_desc": "Traslados aeropuerto-hotel-clínica en vehículos de alta gama con chofer privado.",
+    "p3_title": "Hospedaje 5 Estrellas",
+    "p3_desc": "Alianzas con los mejores hoteles y suites de recuperación de la ciudad.",
+    "p4_title": "Enfermería Privada 24/7",
+    "p4_desc": "Personal médico a tu lado monitoreando tu recuperación en todo momento.",
+    "p5_title": "Alimentación Especializada",
+    "p5_desc": "Menú pre y post operatorio diseñado por nutricionistas y entregado en tu habitación."
+  },
+  "faq": {
+    "title": "Preguntas Frecuentes",
+    "q1": "¿Cómo funciona la valoración gratuita?",
+    "a1": "Nuestros especialistas revisan tu caso a través de una teleconsulta segura para determinar la viabilidad y entregarte una propuesta personalizada.",
+    "q2": "¿Qué pasa si mi vuelo se retrasa?",
+    "a2": "Nuestro equipo logístico monitorea tu itinerario en tiempo real para ajustar los traslados y recepciones sin costo adicional ni estrés.",
+    "q3": "¿Puedo viajar con un acompañante?",
+    "a3": "Sí, todos nuestros paquetes de hospedaje y transporte pueden adaptarse perfectamente para incluir a un acompañante en todo momento.",
+    "q4": "¿Cómo se manejan los pagos?",
+    "a4": "Aceptamos transferencias internacionales y tarjetas de crédito con sistemas encriptados de máxima seguridad y opciones de pago fraccionado."
+  },
+  "leadmagnet": {
+    "title": "¿Aún en etapa de investigación?",
+    "subtitle": "Descarga nuestra Guía Gratuita: Todo lo que debes saber antes de planear tu turismo médico de lujo en Colombia.",
+    "placeholder": "Tu correo electrónico VIP...",
+    "button": "Descargar Guía",
+    "success": "¡Guía enviada con éxito! Revisa tu bandeja de entrada."
+  },
+  "finalcta": {
+    "title": "¿Lista para dar el primer paso hacia tu nueva versión?",
+    "subtitle": "Agenda tu valoración gratuita hoy mismo.",
+    "urgency": "Cupos limitados para cirugías este mes."
+  },
+  "footer": {
+    "about": "Turismo médico VIP de alto nivel. Cirugía de élite, hospedaje luxury y logística integrada.",
+    "quick_links": "Enlaces Rápidos",
+    "legal": "Legal",
+    "terms": "Términos y Condiciones",
+    "privacy": "Política de Privacidad",
+    "contact": "Contacto",
+    "copyright": "© 2026 AURA Medical Tourism. Todos los derechos reservados."
+  }
+}
