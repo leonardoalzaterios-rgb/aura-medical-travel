@@ -1,36 +1,22 @@
 import React from 'react';
-import './i18n';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import TrustBar from './components/TrustBar';
-import HowItWorks from './components/HowItWorks';
-import AllInclusiveDetails from './components/AllInclusiveDetails';
-import MedicalTeam from './components/MedicalTeam';
-import Testimonials from './components/Testimonials';
-import FAQ from './components/FAQ';
-import FinalCta from './components/FinalCta';
-import LeadMagnet from './components/LeadMagnet';
-import Footer from './components/Footer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+import { Routes, Route } from 'react-router-dom';
+import LandingPage from './pages/LandingPage';
+import AdminDashboard from './pages/AdminDashboard';
+import MedicalPortal from './pages/MedicalPortal';
+import PatientDashboard from './pages/PatientDashboard';
+import AgencyDashboard from './pages/AgencyDashboard';
+import DriverApp from './pages/DriverApp';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-black text-zinc-100 selection:bg-emerald-500 selection:text-white font-sans antialiased">
-      <Navbar />
-      <main>
-        <HeroSection />
-        <TrustBar />
-        <HowItWorks />
-        <AllInclusiveDetails />
-        <MedicalTeam />
-        <Testimonials />
-        <FAQ />
-        <FinalCta />
-        <LeadMagnet />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/medico" element={<MedicalPortal />} />
+      <Route path="/paciente" element={<PatientDashboard />} />
+      <Route path="/agencia" element={<AgencyDashboard />} />
+      <Route path="/chofer" element={<DriverApp />} />
+    </Routes>
   );
 }
 

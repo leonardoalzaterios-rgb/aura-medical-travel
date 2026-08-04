@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-export const Navbar = () => {
+export const Navbar = ({ onOpenLogin }) => {
   const { t, i18n } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
@@ -125,12 +125,16 @@ export const Navbar = () => {
             </div>
 
             {/* Botón Ingresar */}
-            <a
-              href="#login"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm rounded-full px-6 py-2 transition-all duration-300"
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenLogin) onOpenLogin();
+              }}
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm rounded-full px-6 py-2 transition-all duration-300 cursor-pointer"
             >
               {t('menu.login_button')}
-            </a>
+            </button>
           </div>
 
           {/* Menú Hamburguesa Móvil */}
@@ -194,13 +198,17 @@ export const Navbar = () => {
               </a>
             ))}
             <div className="pt-2 border-t border-white/10">
-              <a
-                href="#login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base rounded-full py-3 transition-colors shadow-lg"
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  if (onOpenLogin) onOpenLogin();
+                }}
+                className="w-full flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base rounded-full py-3 transition-colors shadow-lg cursor-pointer"
               >
                 {t('menu.login_button')}
-              </a>
+              </button>
             </div>
           </div>
         )}
