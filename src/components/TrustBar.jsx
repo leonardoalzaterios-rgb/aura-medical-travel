@@ -1,43 +1,37 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheck, Award, Star, HeartHandshake } from 'lucide-react';
+import { ShieldCheck, Award, Stethoscope, Lock } from 'lucide-react';
 
 export const TrustBar = () => {
   const { t } = useTranslation();
 
+  const items = [
+    { icon: ShieldCheck, label: t('trustbar.jci') },
+    { icon: Award, label: t('trustbar.iso') },
+    { icon: Stethoscope, label: t('trustbar.surgeons') },
+    { icon: Lock, label: t('trustbar.premium') },
+  ];
+
   return (
-    <div className="w-full bg-zinc-950 border-y border-white/5 py-6">
+    <div className="w-full bg-aura-navy border-y border-aura-gold/25 py-5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap justify-center sm:justify-between items-center gap-8 md:gap-12">
-          
-          <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <ShieldCheck className="w-5 h-5 text-emerald-500" />
-            <span className="text-zinc-400 font-medium text-xs sm:text-sm tracking-wider uppercase">
-              {t('trustbar.jci')}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <Award className="w-5 h-5 text-emerald-500" />
-            <span className="text-zinc-400 font-medium text-xs sm:text-sm tracking-wider uppercase">
-              {t('trustbar.iso')}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <Star className="w-5 h-5 text-emerald-500" />
-            <span className="text-zinc-400 font-medium text-xs sm:text-sm tracking-wider uppercase">
-              {t('trustbar.surgeons')}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <HeartHandshake className="w-5 h-5 text-emerald-500" />
-            <span className="text-zinc-400 font-medium text-xs sm:text-sm tracking-wider uppercase">
-              {t('trustbar.premium')}
-            </span>
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          {items.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                className="flex items-center justify-center sm:justify-start gap-3 text-aura-cream/90"
+              >
+                <div className="w-8 h-8 rounded-lg bg-aura-cream/10 border border-aura-gold/30 flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4 text-aura-gold" />
+                </div>
+                <span className="text-xs font-medium tracking-wide leading-snug">
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -1,118 +1,216 @@
 {
   "menu": {
     "home": "Inicio",
-    "ecosystem": "El Ecosistema",
-    "medical_team": "Equipo Médico",
-    "testimonials": "Testimonios",
-    "contact": "Contacto",
-    "login_button": "Iniciar Sesión"
+    "how_it_works": "Cómo Funciona",
+    "ecosystem": "Ecosistema",
+    "trust": "Confianza Legal",
+    "medical_team": "Especialistas",
+    "faq": "FAQ",
+    "login_button": "Acceso a Portales"
   },
-  "hero_title": "Tu Transformación Médica, Todo Incluido.",
-  "hero_subtitle": "Cirujanos de élite, recuperación en destinos de lujo y logística totalmente automatizada. Nosotros nos encargamos absolutamente de todo.",
-  "hero_cta": "Agendar Valoración Gratuita",
+  "hero": {
+    "badge": "Concierge Médico Internacional · Operación 24/7",
+    "title": "Tu procedimiento médico en el exterior, orquestado con precisión y calma.",
+    "subtitle": "Conectamos a pacientes internacionales con cirujanos y clínicas acreditadas, integrando en un solo flujo el triage médico, vuelo, hotel 5★, chofer privado, enfermería y monitoreo posquirúrgico.",
+    "cta_primary": "Hablar con Concierge por WhatsApp",
+    "cta_secondary": "Acceso a Portales",
+    "status_live": "Concierge bilingüe en línea · Respuesta promedio < 5 min",
+    "card_triage_title": "Triage sin fricción",
+    "card_triage_desc": "Inicias por WhatsApp, sin formularios interminables.",
+    "card_billing_title": "Facturación unificada",
+    "card_billing_desc": "Presupuesto claro y trazable antes de viajar.",
+    "card_monitoring_title": "Monitoreo 24/7",
+    "card_monitoring_desc": "Enfermería y protocolos de alerta posquirúrgica."
+  },
   "trustbar": {
-    "jci": "Acreditación JCI",
-    "iso": "Certificación ISO 9001",
-    "surgeons": "Cirujanos de Élite",
-    "premium": "Atención Premium"
+    "jci": "Clínicas con estándares JCI / habilitación",
+    "iso": "Trazabilidad logística en tiempo real",
+    "surgeons": "Especialistas certificados (Board Certified)",
+    "premium": "Custodia cifrada de datos sensibles"
   },
   "howitworks": {
-    "title": "Tu Viaje Médico, Orquestado a la Perfección",
+    "eyebrow": "Ruta del Paciente",
+    "title": "Cómo funciona AURA en 4 pasos",
+    "subtitle": "Eliminamos la incertidumbre de coordinar un procedimiento médico a distancia. Cada etapa tiene un responsable visible y trazabilidad continua.",
     "step1": {
-      "title": "Planeación & Vuelos",
-      "desc": "Gestión completa de itinerarios y traslados."
+      "badge": "Paso 01",
+      "title": "Concierge WhatsApp sin formularios largos",
+      "desc": "Conversas directamente con un coordinador bilingüe en tu idioma. Recopilamos tus objetivos y fechas tentativas de forma humana, rápida y confidencial."
     },
     "step2": {
-      "title": "Recepción VIP & Hotel",
-      "desc": "Hospedaje 5 estrellas para tu confort."
+      "badge": "Paso 02",
+      "title": "Triage y valoración médica",
+      "desc": "Un especialista acreditado revisa tu historial clínico y realiza tu televaloración para confirmar viabilidad, plan quirúrgico y tiempos seguros de estadía."
     },
     "step3": {
-      "title": "Procedimiento Médico",
-      "desc": "Cirujanos top y clínicas acreditadas."
+      "badge": "Paso 03",
+      "title": "Vuelo, hotel 5★, chofer y enfermería",
+      "desc": "Orquestamos boletos aéreos, hospedaje de recuperación 5★, traslados privados aeropuerto-hotel-clínica y enfermería dedicada bajo un solo itinerario."
     },
     "step4": {
-      "title": "Recuperación & Monitoreo 24/7",
-      "desc": "Cuidado constante durante toda tu estadía."
-    }
-  },
-  "medicalTeam": {
-    "title": "Cirujanos de Clase Mundial",
-    "certified": "Board Certified",
-    "doc1": {
-      "name": "Dr. Alejandro Posada",
-      "spec": "Cirugía Plástica Avanzada"
-    },
-    "doc2": {
-      "name": "Dra. Sofía Reyes",
-      "spec": "Odontología Estética"
-    },
-    "doc3": {
-      "name": "Dr. Carlos Mendoza",
-      "spec": "Rejuvenecimiento Facial"
-    }
-  },
-  "testimonials": {
-    "title": "Historias de Transformación",
-    "test1": {
-      "text": "Una experiencia inigualable. La atención fue de primer nivel y los resultados superaron mis expectativas.",
-      "country": "🇺🇸 USA",
-      "author": "Sarah J."
-    },
-    "test2": {
-      "text": "El acompañamiento 24/7 y la calidad de la clínica me dieron toda la tranquilidad que necesitaba.",
-      "country": "🇪🇸 ESP",
-      "author": "Laura M."
-    },
-    "test3": {
-      "text": "Literalmente organizaron todo. Desde el vuelo hasta mi recuperación, me sentí en un resort de lujo.",
-      "country": "🇨🇦 CAN",
-      "author": "Michael B."
+      "badge": "Paso 04",
+      "title": "Monitoreo posquirúrgico y NPS confidencial",
+      "desc": "Seguimiento diario de recuperación con canal de alertas 24/7 hasta tu regreso a casa, cerrando con una evaluación NPS confidencial de calidad."
     }
   },
   "allinclusive": {
-    "title": "Experiencia VIP 360°",
-    "subtitle": "Desde que sales de casa hasta tu recuperación total, nosotros orquestamos cada detalle.",
-    "p1_title": "Tiquetes Aéreos",
-    "p1_desc": "Gestión de vuelos en primera clase o cabina principal según tu preferencia.",
-    "p2_title": "Transporte Privado",
-    "p2_desc": "Traslados aeropuerto-hotel-clínica en vehículos de alta gama con chofer privado.",
-    "p3_title": "Hospedaje 5 Estrellas",
-    "p3_desc": "Alianzas con los mejores hoteles y suites de recuperación de la ciudad.",
-    "p4_title": "Enfermería Privada 24/7",
-    "p4_desc": "Personal médico a tu lado monitoreando tu recuperación en todo momento.",
-    "p5_title": "Alimentación Especializada",
-    "p5_desc": "Menú pre y post operatorio diseñado por nutricionistas y entregado en tu habitación."
+    "eyebrow": "Hospitalidad Clínica 360°",
+    "title": "Cada detalle logístico, resuelto en un solo lugar",
+    "subtitle": "Para que tú y tu acompañante se concentren exclusivamente en tu recuperación y bienestar.",
+    "p1_title": "Gestión Aérea e Itinerario Flexible",
+    "p1_desc": "Coordinamos vuelos internacionales y conexiones con monitoreo activo ante demoras o reprogramaciones clínicas.",
+    "p2_title": "Transporte Privado Dedicado",
+    "p2_desc": "Choferes verificados y vehículos ejecutivos para cada traslado entre aeropuerto, hotel, clínica y controles.",
+    "p3_title": "Hospedaje 5★ de Recuperación",
+    "p3_desc": "Hoteles aliados y suites adaptadas para el descanso posquirúrgico, con opción cómoda para tu acompañante.",
+    "p4_title": "Enfermería Privada y Alertas 24/7",
+    "p4_desc": "Personal de enfermería calificado para curaciones, medicación y control de signos con escalamiento inmediato.",
+    "p5_title": "Nutrición Pre y Posoperatoria",
+    "p5_desc": "Menús diseñados según las indicaciones médicas de tu especialista, entregados directamente en tu habitación."
+  },
+  "legalTrust": {
+    "eyebrow": "Transparencia, Gobierno Clínico y Seguridad",
+    "title": "Claridad total sobre nuestro rol y la protección de tus datos",
+    "subtitle": "En turismo médico la confianza se construye con reglas claras, sin letra pequeña ni promesas ambiguas.",
+    "pillar1_title": "Separación clara de responsabilidades",
+    "pillar1_desc": "AURA orquesta la plataforma tecnológica, la logística integral y el acompañamiento 24/7. El diagnóstico, la indicación terapéutica y el acto clínico corresponden exclusiva y directamente a los especialistas y clínicas debidamente acreditadas.",
+    "pillar2_title": "Facturación unificada y transparente",
+    "pillar2_desc": "Recibes un desglose claro y consolidado de honorarios médicos, clínica, hospedaje, traslados y enfermería antes de confirmar tu viaje, sin cargos ocultos de última hora.",
+    "pillar3_title": "Custodia estricta de datos sensibles",
+    "pillar3_desc": "Tu historia clínica, documentos de viaje y comunicaciones se resguardan con cifrado y control de acceso por roles (RBAC): cada actor ve únicamente la información necesaria para su función.",
+    "badge": "Cumplimiento · Privacidad · Trazabilidad"
+  },
+  "ecosystem": {
+    "eyebrow": "Ecosistema AURA por Actor",
+    "title": "Una plataforma diseñada para cada protagonista del viaje médico",
+    "subtitle": "Cada rol accede a su propio portal con información precisa en tiempo real, evitando cadenas interminables de mensajes y errores de coordinación.",
+    "cta_portal": "Ingresar a mi portal",
+    "actors": {
+      "patients": {
+        "label": "Pacientes",
+        "headline": "Tranquilidad antes, durante y después de tu procedimiento",
+        "desc": "Centraliza tu valoración médica, itinerario de vuelo, hotel, traslados y controles posoperatorios con acompañamiento humano 24/7.",
+        "bullets": [
+          "Concierge bilingüe por WhatsApp desde el primer contacto",
+          "Itinerario interactivo con recordatorios pre y posquirúrgicos",
+          "Línea prioritaria de alertas médicas 24/7 y seguimiento en casa"
+        ]
+      },
+      "surgeons": {
+        "label": "Cirujanos y Clínicas",
+        "headline": "Pacientes internacionales mejor preparados, cero fricción administrativa",
+        "desc": "Recibe expedientes pre-filtrados en triage, coordina fechas de quirófano y haz seguimiento posoperatorio estructurado sin sobrecargar a tu equipo.",
+        "bullets": [
+          "Portal Médico dedicado para valoraciones y dictámenes",
+          "Aseguramiento de logística, hospedaje y enfermería alrededor del paciente",
+          "Métricas de experiencia (NPS confidencial) y trazabilidad clínica"
+        ]
+      },
+      "agencies": {
+        "label": "Agencias Aliadas",
+        "headline": "Gestión integral de vuelos, hoteles y documentación migratoria",
+        "desc": "Opera reservas aéreas y hoteleras sincronizadas con el calendario quirúrgico y las posibles ventanas de recuperación clínica.",
+        "bullets": [
+          "Carga centralizada de tiquetes, vouchers 5★ y pólizas de viaje",
+          "Alertas tempranas ante ajustes de fecha médica",
+          "Facturación ordenada y trazabilidad por expediente de paciente"
+        ]
+      },
+      "drivers": {
+        "label": "Choferes y Enfermería",
+        "headline": "Operación puntual en terreno con protocolos claros",
+        "desc": "Visualiza asignaciones de recogida en aeropuerto, traslados clínicos y rondas de cuidado posquirúrgico con confirmación de estado en vivo.",
+        "bullets": [
+          "Rutas y horarios sincronizados con llegadas de vuelo en tiempo real",
+          "Protocolos de confort y cuidado para pacientes en recuperación",
+          "Registro de entregas y escalamiento directo al centro de control AURA"
+        ]
+      }
+    }
+  },
+  "medicalTeam": {
+    "eyebrow": "Red Médica Verificada",
+    "title": "Especialistas acreditados de trayectoria internacional",
+    "subtitle": "Cada profesional de nuestra red cumple con verificación de credenciales, habilitación vigente y experiencia comprobada con pacientes internacionales.",
+    "certified": "Board Certified",
+    "doc1": {
+      "name": "Dr. Alejandro Posada",
+      "spec": "Cirugía Plástica Reconstructiva y Estética",
+      "meta": "Miembro SCCP · Clínica Acreditada"
+    },
+    "doc2": {
+      "name": "Dra. Sofía Reyes",
+      "spec": "Odontología Estética y Rehabilitación Oral",
+      "meta": "Especialista Internacional · Flujo Digital 3D"
+    },
+    "doc3": {
+      "name": "Dr. Carlos Mendoza",
+      "spec": "Cirugía Facial y Rejuvenecimiento",
+      "meta": "Board Certified · +15 años de experiencia"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Experiencias Verificadas",
+    "title": "Lo que destacan nuestros pacientes",
+    "subtitle": "Evaluamos cada experiencia mediante encuestas NPS confidenciales al finalizar el seguimiento posquirúrgico.",
+    "test1": {
+      "text": "Desde el primer WhatsApp sentí claridad total. Tuve mi videollamada con el cirujano antes de comprar el vuelo y al llegar el chofer y la enfermera ya tenían todo coordinado.",
+      "country": "Estados Unidos",
+      "author": "Sarah J.",
+      "procedure": "Cirugía Facial"
+    },
+    "test2": {
+      "text": "Viajé con mi hermana y la tranquilidad de tener la facturación unificada y el monitoreo 24/7 en el hotel hizo toda la diferencia en mi recuperación.",
+      "country": "España",
+      "author": "Laura M.",
+      "procedure": "Cirugía Plástica"
+    },
+    "test3": {
+      "text": "Mi vuelo se retrasó 4 horas y no tuve que hacer una sola llamada: el equipo de AURA reprogramó al chofer y avisó a la clínica automáticamente.",
+      "country": "Canadá",
+      "author": "Michael B.",
+      "procedure": "Rehabilitación Oral"
+    }
   },
   "faq": {
+    "eyebrow": "Resolvemos tus dudas",
     "title": "Preguntas Frecuentes",
-    "q1": "¿Cómo funciona la valoración gratuita?",
-    "a1": "Nuestros especialistas revisan tu caso a través de una teleconsulta segura para determinar la viabilidad y entregarte una propuesta personalizada.",
-    "q2": "¿Qué pasa si mi vuelo se retrasa?",
-    "a2": "Nuestro equipo logístico monitorea tu itinerario en tiempo real para ajustar los traslados y recepciones sin costo adicional ni estrés.",
-    "q3": "¿Puedo viajar con un acompañante?",
-    "a3": "Sí, todos nuestros paquetes de hospedaje y transporte pueden adaptarse perfectamente para incluir a un acompañante en todo momento.",
-    "q4": "¿Cómo se manejan los pagos?",
-    "a4": "Aceptamos transferencias internacionales y tarjetas de crédito con sistemas encriptados de máxima seguridad y opciones de pago fraccionado."
-  },
-  "leadmagnet": {
-    "title": "¿Aún en etapa de investigación?",
-    "subtitle": "Descarga nuestra Guía Gratuita: Todo lo que debes saber antes de planear tu turismo médico de lujo en Colombia.",
-    "placeholder": "Tu correo electrónico VIP...",
-    "button": "Descargar Guía",
-    "success": "¡Guía enviada con éxito! Revisa tu bandeja de entrada."
+    "subtitle": "Información clara sobre seguridad médica, logística, privacidad, idiomas y soporte 24/7.",
+    "q1": "¿Cómo garantiza AURA la seguridad médica de mi procedimiento?",
+    "a1": "Trabajamos únicamente con cirujanos certificados y clínicas habilitadas bajo estrictos estándares de bioseguridad. Antes de viajar realizas una valoración directa con tu especialista; AURA orquesta la logística y el acompañamiento, mientras el acto clínico es responsabilidad exclusiva del equipo médico acreditado.",
+    "q2": "¿Qué ocurre si mi vuelo se retrasa o necesito cambiar mi itinerario?",
+    "a2": "Nuestro centro de logística monitorea tu vuelo y agenda clínica en tiempo real. Si hay demoras aéreas o ajustes sugeridos por el médico, coordinamos de inmediato el cambio de chofer, check-in hotelero y controles sin que tengas que gestionarlo por tu cuenta.",
+    "q3": "¿Cómo protegen mi privacidad y mis datos clínicos sensibles?",
+    "a3": "Aplicamos cifrado y control de acceso estricto por roles (RBAC). Tu historial médico solo es visible para tu especialista y el equipo clínico autorizado; las agencias y choferes únicamente acceden a los datos logísticos necesarios para su servicio.",
+    "q4": "¿En qué idiomas brindan atención y acompañamiento?",
+    "a4": "Nuestro equipo de concierge, coordinación y enfermería ofrece soporte en Español, Inglés y Portugués desde tu primer contacto por WhatsApp hasta tu seguimiento posquirúrgico.",
+    "q5": "¿Cómo funcionan las alertas médicas 24/7 durante la recuperación?",
+    "a5": "Durante toda tu estadía cuentas con un canal prioritario 24/7 conectado con enfermería y el centro de coordinación AURA. Ante cualquier síntoma de alerta, se activa el protocolo de escalamiento inmediato con tu especialista tratante y la clínica."
   },
   "finalcta": {
-    "title": "¿Lista para dar el primer paso hacia tu nueva versión?",
-    "subtitle": "Agenda tu valoración gratuita hoy mismo.",
-    "urgency": "Cupos limitados para cirugías este mes."
+    "eyebrow": "Primer paso sin compromiso",
+    "title": "Conversa con nuestro Concierge Médico hoy mismo",
+    "subtitle": "Sin formularios extensos. Cuéntanos tu objetivo por WhatsApp y coordinaremos tu triage inicial con un especialista acreditado.",
+    "cta_primary": "Hablar con Concierge por WhatsApp",
+    "cta_secondary": "Acceso a Portales",
+    "note": "Atención bilingüe (ES · EN · PT) · Datos resguardados con confidencialidad"
+  },
+  "leadmagnet": {
+    "eyebrow": "Guía Informativa",
+    "title": "¿Estás evaluando opciones para viajar por un procedimiento médico?",
+    "subtitle": "Recibe nuestra guía práctica sobre checklists clínicos, tiempos recomendados de recuperación, documentación y preguntas clave para tu cirujano.",
+    "placeholder": "Ingresa tu correo electrónico...",
+    "button": "Recibir Guía PDF",
+    "success": "¡Solicitud registrada! Te enviaremos la guía informativa a tu correo."
   },
   "footer": {
-    "about": "Turismo médico VIP de alto nivel. Cirugía de élite, hospedaje luxury y logística integrada.",
-    "quick_links": "Enlaces Rápidos",
-    "legal": "Legal",
-    "terms": "Términos y Condiciones",
-    "privacy": "Política de Privacidad",
-    "contact": "Contacto",
-    "copyright": "© 2026 AURA Medical Tourism. Todos los derechos reservados."
+    "about": "Plataforma de orquestación tecnológica, hospitalidad 5★ y acompañamiento logístico para turismo médico internacional junto a especialistas acreditados.",
+    "quick_links": "Navegación",
+    "legal": "Transparencia",
+    "legal_note": "AURA Medical Travel presta servicios de coordinación tecnológica y logística. El diagnóstico y acto médico corresponden exclusivamente a los profesionales y clínicas habilitadas.",
+    "terms": "Marco Legal y Responsabilidad",
+    "privacy": "Custodia de Datos y Privacidad",
+    "contact": "Contacto Directo",
+    "copyright": "© 2026 AURA Medical Travel. Todos los derechos reservados."
   }
 }

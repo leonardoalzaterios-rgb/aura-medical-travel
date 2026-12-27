@@ -5,97 +5,76 @@ import { Plane, Car, Building2, Stethoscope, Utensils } from 'lucide-react';
 export const AllInclusiveDetails = () => {
   const { t } = useTranslation();
 
+  const cards = [
+    {
+      icon: Plane,
+      title: t('allinclusive.p1_title'),
+      desc: t('allinclusive.p1_desc'),
+      span: 'lg:col-span-4',
+    },
+    {
+      icon: Car,
+      title: t('allinclusive.p2_title'),
+      desc: t('allinclusive.p2_desc'),
+      span: 'lg:col-span-2',
+    },
+    {
+      icon: Building2,
+      title: t('allinclusive.p3_title'),
+      desc: t('allinclusive.p3_desc'),
+      span: 'lg:col-span-2',
+    },
+    {
+      icon: Stethoscope,
+      title: t('allinclusive.p4_title'),
+      desc: t('allinclusive.p4_desc'),
+      span: 'lg:col-span-2',
+    },
+    {
+      icon: Utensils,
+      title: t('allinclusive.p5_title'),
+      desc: t('allinclusive.p5_desc'),
+      span: 'lg:col-span-2',
+    },
+  ];
+
   return (
-    <section className="bg-black py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+    <section className="bg-aura-ivory py-24 px-4 sm:px-6 lg:px-8 border-t border-aura-border">
       <div className="max-w-7xl mx-auto">
-        {/* Encabezado */}
-        <div className="text-center">
-          <h2 className="text-4xl font-bold text-center text-white mb-4 tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-aura-gold">
+            {t('allinclusive.eyebrow')}
+          </span>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-aura-navy tracking-tight">
             {t('allinclusive.title')}
           </h2>
-          <p className="text-zinc-400 text-center mb-16 max-w-2xl mx-auto font-light text-base sm:text-lg">
+          <p className="mt-4 text-base text-aura-slate leading-relaxed">
             {t('allinclusive.subtitle')}
           </p>
         </div>
 
-        {/* Layout Bento Box Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          
-          {/* Pilar 1: Tiquetes Aéreos (Bento Ancho - 4 columnas en LG) */}
-          <div className="lg:col-span-4 bg-zinc-950 border border-white/5 rounded-2xl p-8 hover:bg-zinc-900 transition-colors duration-300 flex flex-col justify-between group">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-              <Plane className="w-7 h-7 text-emerald-500" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-2">
-                {t('allinclusive.p1_title')}
-              </h3>
-              <p className="text-zinc-400 font-light leading-relaxed text-sm sm:text-base">
-                {t('allinclusive.p1_desc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Pilar 2: Transporte Privado (Bento - 2 columnas en LG) */}
-          <div className="lg:col-span-2 bg-zinc-950 border border-white/5 rounded-2xl p-8 hover:bg-zinc-900 transition-colors duration-300 flex flex-col justify-between group">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-              <Car className="w-7 h-7 text-emerald-500" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-2">
-                {t('allinclusive.p2_title')}
-              </h3>
-              <p className="text-zinc-400 font-light leading-relaxed text-sm">
-                {t('allinclusive.p2_desc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Pilar 3: Hospedaje 5 Estrellas (2 columnas en LG) */}
-          <div className="lg:col-span-2 bg-zinc-950 border border-white/5 rounded-2xl p-8 hover:bg-zinc-900 transition-colors duration-300 flex flex-col justify-between group">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-              <Building2 className="w-7 h-7 text-emerald-500" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-2">
-                {t('allinclusive.p3_title')}
-              </h3>
-              <p className="text-zinc-400 font-light leading-relaxed text-sm">
-                {t('allinclusive.p3_desc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Pilar 4: Enfermería Privada 24/7 (2 columnas en LG) */}
-          <div className="lg:col-span-2 bg-zinc-950 border border-white/5 rounded-2xl p-8 hover:bg-zinc-900 transition-colors duration-300 flex flex-col justify-between group">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-              <Stethoscope className="w-7 h-7 text-emerald-500" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-2">
-                {t('allinclusive.p4_title')}
-              </h3>
-              <p className="text-zinc-400 font-light leading-relaxed text-sm">
-                {t('allinclusive.p4_desc')}
-              </p>
-            </div>
-          </div>
-
-          {/* Pilar 5: Alimentación Especializada (2 columnas en LG) */}
-          <div className="lg:col-span-2 bg-zinc-950 border border-white/5 rounded-2xl p-8 hover:bg-zinc-900 transition-colors duration-300 flex flex-col justify-between group">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-              <Utensils className="w-7 h-7 text-emerald-500" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-2">
-                {t('allinclusive.p5_title')}
-              </h3>
-              <p className="text-zinc-400 font-light leading-relaxed text-sm">
-                {t('allinclusive.p5_desc')}
-              </p>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {cards.map((card, idx) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={idx}
+                className={`${card.span} bg-aura-cream/70 border border-aura-border hover:border-aura-gold/70 rounded-2xl p-8 transition-all duration-300 hover:shadow-md flex flex-col justify-between group`}
+              >
+                <div className="w-12 h-12 rounded-xl bg-aura-ivory border border-aura-border text-aura-jade flex items-center justify-center mb-6 group-hover:bg-aura-jade group-hover:text-aura-ivory transition-colors duration-300">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-aura-navy mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-aura-slate leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

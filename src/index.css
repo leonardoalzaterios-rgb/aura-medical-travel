@@ -1,11 +1,68 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand Palette - AURA Medical Travel */
+  --color-aura-cream: #F5F2E6;
+  --color-aura-ivory: #FCFBF7;
+  --color-aura-navy: #072233;
+  --color-aura-navy-soft: #0E3147;
+  --color-aura-ink: #0B1F2A;
+  --color-aura-slate: #475569;
+  --color-aura-jade: #0E6B5E;
+  --color-aura-jade-hover: #0B564B;
+  --color-aura-gold: #B8924A;
+  --color-aura-gold-soft: #E9DEC7;
+  --color-aura-border: #E4DEC9;
+
+  /* Semantic States */
+  --color-aura-success: #0E6B5E;
+  --color-aura-warning: #B45309;
+  --color-aura-danger: #BE123C;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --aura-cream: #F5F2E6;
+  --aura-ivory: #FCFBF7;
+  --aura-navy: #072233;
+  --aura-ink: #0B1F2A;
+  --aura-slate: #475569;
+  --aura-jade: #0E6B5E;
+  --aura-gold: #B8924A;
+  --aura-border: #E4DEC9;
+}
+
 @layer base {
-  html, body {
+  html,
+  body {
     margin: 0;
     padding: 0;
-    background-color: #020617;
-    color: #ffffff;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--aura-cream);
+    color: var(--aura-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes aura-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-aura-float {
+  animation: aura-float 6s ease-in-out infinite;
 }

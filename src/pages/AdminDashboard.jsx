@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Users, 
-  Stethoscope, 
-  Plane, 
-  LogOut, 
-  ShieldCheck, 
-  Activity, 
-  Search, 
-  Bell, 
+import {
+  LayoutDashboard,
+  Users,
+  Stethoscope,
+  Plane,
+  LogOut,
+  ShieldCheck,
+  Activity,
+  Search,
+  Bell,
   ChevronRight,
   Clock,
   UserCheck,
@@ -20,13 +20,17 @@ import {
   Lock,
   X,
   Plus,
-  Loader2
+  Loader2,
+  AlertTriangle,
+  Menu,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import AuraLogo from '../components/AuraLogo';
 
 export function AdminDashboard() {
   const navigate = useNavigate();
   const [activeView, setActiveView] = useState('dashboard');
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Estados para Usuarios
   const [usuarios, setUsuarios] = useState([]);
@@ -38,6 +42,7 @@ export function AdminDashboard() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rol, setRol] = useState('medico');
+  const [createNotice, setCreateNotice] = useState('');
 
   const handleSignOut = async () => {
     try {
@@ -88,114 +93,128 @@ export function AdminDashboard() {
     {
       id: 'PAT-1092',
       nombre: 'María Rodríguez',
-      pais: '🇺🇸 Estados Unidos',
+      pais: 'Estados Unidos',
       procedimiento: 'Rinoplastia Ultrasónica',
       estado: 'En Valoración',
-      estadoColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-      fecha: '03 Ago 2026'
+      estadoColor: 'bg-amber-50 text-amber-800 border-amber-200',
+      fecha: '03 Ago 2026',
     },
     {
       id: 'PAT-1093',
       nombre: 'John Smith',
-      pais: '🇨🇦 Canadá',
-      procedimiento: 'Implantes Mamarios Ergónomicos',
+      pais: 'Canadá',
+      procedimiento: 'Cirugía Reconstructiva',
       estado: 'Aprobado',
-      estadoColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      fecha: '02 Ago 2026'
+      estadoColor: 'bg-emerald-50 text-aura-jade border-emerald-200',
+      fecha: '02 Ago 2026',
     },
     {
       id: 'PAT-1094',
       nombre: 'Carlos Gómez',
-      pais: '🇲🇽 México',
-      procedimiento: 'Bypass Gástrico Laparoscópico',
+      pais: 'México',
+      procedimiento: 'Rehabilitación Oral',
       estado: 'Pendiente Vuelo',
-      estadoColor: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-      fecha: '01 Ago 2026'
-    }
+      estadoColor: 'bg-sky-50 text-sky-800 border-sky-200',
+      fecha: '01 Ago 2026',
+    },
   ];
 
   const getRoleBadge = (userRol) => {
     switch (userRol) {
       case 'admin':
-        return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+        return 'bg-aura-navy/10 text-aura-navy border-aura-navy/25';
       case 'medico':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+        return 'bg-emerald-50 text-aura-jade border-emerald-200';
       case 'paciente':
-        return 'bg-sky-500/10 text-sky-400 border-sky-500/20';
+        return 'bg-sky-50 text-sky-800 border-sky-200';
       case 'agencia_viajes':
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+        return 'bg-amber-50 text-amber-800 border-amber-200';
       case 'chofer':
-        return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+        return 'bg-indigo-50 text-indigo-800 border-indigo-200';
       default:
-        return 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20';
+        return 'bg-slate-100 text-aura-slate border-slate-200';
     }
   };
 
   const handleCreateUserSubmit = (e) => {
     e.preventDefault();
-    console.log('Crear usuario:', { nombre, email, password, rol });
-    alert('UI de creación lista. Pendiente enlazar endpoint seguro');
-    setIsModalOpen(false);
+    console.log('Crear usuario (pendiente endpoint seguro):', { nombre, email, rol });
+    setCreateNotice(
+      'Formulario validado. La creación de cuentas se activará al conectar el endpoint seguro (Supabase Edge Function / n8n) para preservar tu sesión de administrador.'
+    );
     setNombre('');
     setEmail('');
     setPassword('');
     setRol('medico');
   };
 
+  const handleNavClick = (id) => {
+    setActiveView(id);
+    setIsMobileSidebarOpen(false);
+  };
+
   // 1. Módulo Principal Dashboard (KPIs + Tabla)
   const renderDashboard = () => (
     <>
       {/* KPI Metrics Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-        <div className="bg-zinc-900 border border-white/5 rounded-xl p-6 shadow-lg relative overflow-hidden group hover:border-white/10 transition-all">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs hover:border-aura-gold/70 transition-all">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-medium text-zinc-400">Pacientes Activos</span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-semibold uppercase tracking-wider text-aura-slate">
+              Pacientes Activos
+            </span>
+            <div className="p-2 rounded-xl bg-aura-jade/10 text-aura-jade border border-aura-jade/20">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold text-white">12</span>
-            <span className="text-xs text-emerald-400 font-medium">+8% esta semana</span>
+            <span className="font-serif text-3xl font-bold text-aura-navy">12</span>
+            <span className="text-xs text-aura-jade font-semibold">+8% esta semana</span>
           </div>
         </div>
 
-        <div className="bg-zinc-900 border border-white/5 rounded-xl p-6 shadow-lg relative overflow-hidden group hover:border-white/10 transition-all">
+        <div className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs hover:border-aura-gold/70 transition-all">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-medium text-zinc-400">Cirugías este Mes</span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-semibold uppercase tracking-wider text-aura-slate">
+              Cirugías este Mes
+            </span>
+            <div className="p-2 rounded-xl bg-aura-navy/10 text-aura-navy border border-aura-navy/15">
               <Activity className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold text-white">4</span>
-            <span className="text-xs text-zinc-400 font-medium">2 programadas</span>
+            <span className="font-serif text-3xl font-bold text-aura-navy">4</span>
+            <span className="text-xs text-aura-slate font-medium">2 programadas</span>
           </div>
         </div>
 
-        <div className="bg-zinc-900 border border-white/5 rounded-xl p-6 shadow-lg relative overflow-hidden group hover:border-white/10 transition-all">
+        <div className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs hover:border-aura-gold/70 transition-all">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-medium text-zinc-400">Vuelos Pendientes</span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-semibold uppercase tracking-wider text-aura-slate">
+              Vuelos Pendientes
+            </span>
+            <div className="p-2 rounded-xl bg-aura-gold/15 text-aura-gold border border-aura-gold/30">
               <Plane className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold text-white">3</span>
-            <span className="text-xs text-zinc-400 font-medium">Próximo en 12h</span>
+            <span className="font-serif text-3xl font-bold text-aura-navy">3</span>
+            <span className="text-xs text-aura-slate font-medium">Próximo en 12h</span>
           </div>
         </div>
 
-        <div className="bg-zinc-900 border border-white/5 rounded-xl p-6 shadow-lg relative overflow-hidden group hover:border-white/10 transition-all">
+        <div className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs hover:border-aura-gold/70 transition-all">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-medium text-zinc-400">Alertas Médicas</span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-semibold uppercase tracking-wider text-aura-slate">
+              Alertas Médicas
+            </span>
+            <div className="p-2 rounded-xl bg-aura-jade/10 text-aura-jade border border-aura-jade/20">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
           <div className="flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold text-emerald-400">0</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="font-serif text-3xl font-bold text-aura-jade">0</span>
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-aura-jade border border-emerald-200">
               Sistema Seguro
             </span>
           </div>
@@ -203,16 +222,20 @@ export function AdminDashboard() {
       </section>
 
       {/* Recent Patients Table */}
-      <section className="bg-zinc-900/50 border border-white/5 rounded-xl p-6 shadow-xl">
+      <section className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-lg font-semibold text-white">Últimos Pacientes en Triage</h2>
-            <p className="text-xs text-zinc-400 mt-0.5">Seguimiento en tiempo real del flujo pre-quirúrgico</p>
+            <h2 className="font-serif text-xl font-semibold text-aura-navy">
+              Últimos Pacientes en Triage
+            </h2>
+            <p className="text-xs text-aura-slate mt-0.5">
+              Seguimiento en tiempo real del flujo prequirúrgico y logístico
+            </p>
           </div>
-          <button 
+          <button
             type="button"
             onClick={() => setActiveView('triage')}
-            className="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-aura-jade hover:text-aura-jade-hover flex items-center gap-1 cursor-pointer"
           >
             <span>Ver todos</span>
             <ChevronRight className="w-4 h-4" />
@@ -222,41 +245,45 @@ export function AdminDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-zinc-400 font-medium">
-                <th className="pb-3 px-4">Nombre</th>
+              <tr className="border-b border-aura-border text-aura-slate font-semibold uppercase tracking-wider text-[11px]">
+                <th className="pb-3 px-4">Paciente</th>
                 <th className="pb-3 px-4">País</th>
                 <th className="pb-3 px-4">Procedimiento</th>
                 <th className="pb-3 px-4">Estado</th>
                 <th className="pb-3 px-4 text-right">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-aura-border/70">
               {mockPatients.map((patient) => (
-                <tr key={patient.id} className="hover:bg-white/[0.02] transition-colors group">
-                  <td className="py-4 px-4 font-medium text-white flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300 font-semibold text-xs shrink-0">
-                      {patient.nombre.split(' ').map(n => n[0]).join('')}
+                <tr key={patient.id} className="hover:bg-aura-cream/60 transition-colors">
+                  <td className="py-4 px-4 font-medium text-aura-ink flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-aura-navy text-aura-cream flex items-center justify-center font-semibold text-xs shrink-0">
+                      {patient.nombre
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')}
                     </div>
                     <div>
-                      <p className="text-white font-medium">{patient.nombre}</p>
-                      <p className="text-[10px] text-zinc-500">{patient.id} • {patient.fecha}</p>
+                      <p className="text-aura-navy font-semibold">{patient.nombre}</p>
+                      <p className="text-[11px] text-aura-slate">
+                        {patient.id} · {patient.fecha}
+                      </p>
                     </div>
                   </td>
-                  <td className="py-4 px-4 text-zinc-300">
-                    {patient.pais}
-                  </td>
-                  <td className="py-4 px-4 text-zinc-300">
-                    {patient.procedimiento}
-                  </td>
+                  <td className="py-4 px-4 text-aura-ink">{patient.pais}</td>
+                  <td className="py-4 px-4 text-aura-ink">{patient.procedimiento}</td>
                   <td className="py-4 px-4">
-                    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium border ${patient.estadoColor}`}>
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${patient.estadoColor}`}
+                    >
                       {patient.estado}
                     </span>
                   </td>
                   <td className="py-4 px-4 text-right">
-                    <button 
+                    <button
                       type="button"
-                      className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white border border-white/10 transition-colors text-xs font-medium cursor-pointer"
+                      onClick={() => setActiveView('triage')}
+                      className="px-3.5 py-1.5 rounded-lg bg-aura-cream hover:bg-aura-navy hover:text-aura-cream text-aura-navy border border-aura-border transition-colors text-xs font-semibold cursor-pointer"
                     >
                       Ver Expediente
                     </button>
@@ -273,68 +300,108 @@ export function AdminDashboard() {
   // 2. Módulo Gestión de Usuarios y Roles
   const renderUsuarios = () => (
     <div className="space-y-6">
-      {/* Top Header dentro del módulo */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/50 border border-white/5 rounded-xl p-6 shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold text-white">Gestión de Usuarios y Roles</h2>
-          <p className="text-xs text-zinc-400 mt-1">Directorio global de actores del sistema y permisos asignados en Supabase</p>
+          <h2 className="font-serif text-xl font-semibold text-aura-navy">
+            Gestión de Usuarios y Roles
+          </h2>
+          <p className="text-xs text-aura-slate mt-1">
+            Directorio global de actores del sistema y permisos RBAC registrados en Supabase
+          </p>
         </div>
         <button
           type="button"
-          onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-medium text-xs transition-colors cursor-pointer shadow-lg shadow-emerald-950/40 shrink-0"
+          onClick={() => {
+            setCreateNotice('');
+            setIsModalOpen(true);
+          }}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-aura-jade hover:bg-aura-jade-hover text-aura-ivory font-semibold text-xs transition-colors cursor-pointer shadow-sm shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>+ Nuevo Usuario</span>
+          <span>Nuevo Usuario</span>
         </button>
       </div>
 
+      {/* Explicit security notice banner */}
+      <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+        <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+        <div>
+          <span className="font-semibold">Alta segura pendiente de endpoint:</span> La creación de
+          nuevos usuarios desde el panel está preparada en UI y se enlazará a una Edge Function /
+          webhook seguro de n8n para evitar cerrar la sesión activa del administrador.
+        </div>
+      </div>
+
       {/* Tabla de Usuarios */}
-      <div className="bg-zinc-900/50 border border-white/5 rounded-xl p-6 shadow-xl">
+      <div className="bg-aura-ivory border border-aura-border rounded-2xl p-6 shadow-xs">
         {loadingUsuarios ? (
-          <div className="flex flex-col items-center justify-center py-12 text-zinc-400">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-400 mb-3" />
-            <p className="text-xs">Cargando base de datos de usuarios...</p>
+          <div className="flex flex-col items-center justify-center py-12 text-aura-slate">
+            <Loader2 className="w-7 h-7 animate-spin text-aura-jade mb-3" />
+            <p className="text-xs font-medium">Cargando directorio de usuarios desde Supabase...</p>
           </div>
         ) : usuarios.length === 0 ? (
-          <div className="text-center py-12 text-zinc-400">
-            <UserPlus className="w-10 h-10 mx-auto text-zinc-600 mb-3" />
-            <p className="text-sm font-medium text-zinc-300">No hay usuarios registrados</p>
-            <p className="text-xs text-zinc-500 mt-1">Haz clic en "+ Nuevo Usuario" para dar de alta el primer perfil.</p>
+          <div className="text-center py-12 text-aura-slate">
+            <div className="w-12 h-12 rounded-2xl bg-aura-cream border border-aura-border flex items-center justify-center mx-auto mb-3 text-aura-navy">
+              <UserPlus className="w-5 h-5" />
+            </div>
+            <p className="text-sm font-semibold text-aura-navy">
+              No hay usuarios visibles en perfiles
+            </p>
+            <p className="text-xs text-aura-slate mt-1 max-w-md mx-auto">
+              Verifica las políticas RLS de lectura para tu rol administrador o registra el primer
+              perfil cuando el endpoint seguro esté activo.
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-zinc-400 font-medium">
-                  <th className="pb-3 px-4">Nombre</th>
-                  <th className="pb-3 px-4">Rol</th>
+                <tr className="border-b border-aura-border text-aura-slate font-semibold uppercase tracking-wider text-[11px]">
+                  <th className="pb-3 px-4">Usuario</th>
+                  <th className="pb-3 px-4">Rol RBAC</th>
                   <th className="pb-3 px-4">ID</th>
                   <th className="pb-3 px-4">Fecha de Creación</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-aura-border/70">
                 {usuarios.map((u) => (
-                  <tr key={u.id} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="py-4 px-4 font-medium text-white flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300 font-semibold text-xs shrink-0">
-                        {(u.nombre || u.email || 'U').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                  <tr key={u.id} className="hover:bg-aura-cream/60 transition-colors">
+                    <td className="py-4 px-4 font-medium text-aura-ink flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-aura-navy text-aura-cream flex items-center justify-center font-semibold text-xs shrink-0">
+                        {(u.nombre || u.email || 'U')
+                          .split(' ')
+                          .map((n) => n[0])
+                          .join('')
+                          .slice(0, 2)
+                          .toUpperCase()}
                       </div>
                       <div>
-                        <p className="text-white font-medium">{u.nombre || 'Sin nombre'}</p>
-                        <p className="text-[10px] text-zinc-500">{u.email || u.correo || 'N/A'}</p>
+                        <p className="text-aura-navy font-semibold">{u.nombre || 'Sin nombre'}</p>
+                        <p className="text-[11px] text-aura-slate">
+                          {u.email || u.correo || 'Sin correo registrado'}
+                        </p>
                       </div>
                     </td>
                     <td className="py-4 px-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${getRoleBadge(u.rol)}`}>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${getRoleBadge(
+                          u.rol
+                        )}`}
+                      >
                         {u.rol || 'sin_rol'}
                       </span>
                     </td>
-                    <td className="py-4 px-4 font-mono text-zinc-400 text-[11px]">
-                      {u.id ? `${u.id.slice(0, 8)}...` : 'N/A'}
+                    <td className="py-4 px-4 font-mono text-aura-slate text-[11px]">
+                      {u.id ? `${u.id.slice(0, 8)}…` : 'N/A'}
                     </td>
-                    <td className="py-4 px-4 text-zinc-400 text-[11px]">
-                      {u.creado_en ? new Date(u.creado_en).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Reciente'}
+                    <td className="py-4 px-4 text-aura-slate text-[11px]">
+                      {u.creado_en
+                        ? new Date(u.creado_en).toLocaleDateString('es-ES', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                          })
+                        : 'Reciente'}
                     </td>
                   </tr>
                 ))}
@@ -346,58 +413,66 @@ export function AdminDashboard() {
     </div>
   );
 
-  // 3. Placeholder Módulo Triage & Pacientes
+  // 3. Módulo Triage & Pacientes
   const renderTriage = () => (
-    <div className="bg-zinc-900/50 border border-white/5 rounded-2xl p-12 text-center shadow-xl backdrop-blur-sm flex flex-col items-center justify-center min-h-[400px]">
-      <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
-        <Users className="w-8 h-8" />
+    <div className="bg-aura-ivory border border-aura-border rounded-2xl p-12 text-center shadow-xs flex flex-col items-center justify-center min-h-[380px]">
+      <div className="w-14 h-14 rounded-2xl bg-aura-jade/10 border border-aura-jade/20 text-aura-jade flex items-center justify-center mb-5">
+        <Users className="w-7 h-7" />
       </div>
-      <h2 className="text-2xl font-bold text-white mb-2">Módulo de Triage & Pacientes</h2>
-      <p className="text-sm text-zinc-400 max-w-md mb-6">
-        Sección en construcción. Aquí podrás gestionar las valoraciones clínicas, historial médico y expedientes pre-quirúrgicos.
+      <h2 className="font-serif text-2xl font-semibold text-aura-navy mb-2">
+        Módulo de Triage & Pacientes
+      </h2>
+      <p className="text-sm text-aura-slate max-w-md mb-6 leading-relaxed">
+        Centralizará valoraciones clínicas, recepción desde Concierge WhatsApp, expedientes
+        prequirúrgicos y seguimiento posoperatorio.
       </p>
-      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium border border-white/10">
-        <Clock className="w-3.5 h-3.5 text-emerald-400" />
-        Próximamente disponible
+      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-aura-cream text-aura-navy text-xs font-semibold border border-aura-border">
+        <Clock className="w-3.5 h-3.5 text-aura-gold" />
+        Próxima fase operativa
       </span>
     </div>
   );
 
-  // 4. Placeholder Módulo Directorio Médico
+  // 4. Módulo Directorio Médico
   const renderDirectorio = () => (
-    <div className="bg-zinc-900/50 border border-white/5 rounded-2xl p-12 text-center shadow-xl backdrop-blur-sm flex flex-col items-center justify-center min-h-[400px]">
-      <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
-        <UserCheck className="w-8 h-8" />
+    <div className="bg-aura-ivory border border-aura-border rounded-2xl p-12 text-center shadow-xs flex flex-col items-center justify-center min-h-[380px]">
+      <div className="w-14 h-14 rounded-2xl bg-aura-jade/10 border border-aura-jade/20 text-aura-jade flex items-center justify-center mb-5">
+        <UserCheck className="w-7 h-7" />
       </div>
-      <h2 className="text-2xl font-bold text-white mb-2">Directorio Médico & Especialistas</h2>
-      <p className="text-sm text-zinc-400 max-w-md mb-6">
-        Sección en construcción. Gestión de cirujanos acreditados, agendas de disponibilidad y certificaciones internacionales.
+      <h2 className="font-serif text-2xl font-semibold text-aura-navy mb-2">
+        Directorio Médico & Especialistas
+      </h2>
+      <p className="text-sm text-aura-slate max-w-md mb-6 leading-relaxed">
+        Gestión de cirujanos acreditados, habilitaciones clínicas vigentes, disponibilidad de
+        quirófano y evaluaciones NPS.
       </p>
-      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium border border-white/10">
-        <Clock className="w-3.5 h-3.5 text-emerald-400" />
-        Próximamente disponible
+      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-aura-cream text-aura-navy text-xs font-semibold border border-aura-border">
+        <Clock className="w-3.5 h-3.5 text-aura-gold" />
+        Próxima fase operativa
       </span>
     </div>
   );
 
-  // 5. Placeholder Módulo Logística & Viajes
+  // 5. Módulo Logística & Viajes
   const renderLogistica = () => (
-    <div className="bg-zinc-900/50 border border-white/5 rounded-2xl p-12 text-center shadow-xl backdrop-blur-sm flex flex-col items-center justify-center min-h-[400px]">
-      <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
-        <MapPin className="w-8 h-8" />
+    <div className="bg-aura-ivory border border-aura-border rounded-2xl p-12 text-center shadow-xs flex flex-col items-center justify-center min-h-[380px]">
+      <div className="w-14 h-14 rounded-2xl bg-aura-jade/10 border border-aura-jade/20 text-aura-jade flex items-center justify-center mb-5">
+        <MapPin className="w-7 h-7" />
       </div>
-      <h2 className="text-2xl font-bold text-white mb-2">Logística & Gestión de Viajes</h2>
-      <p className="text-sm text-zinc-400 max-w-md mb-6">
-        Sección en construcción. Asignaciones de choferes privados, coordinación de vuelos y hospedajes post-operatorios.
+      <h2 className="font-serif text-2xl font-semibold text-aura-navy mb-2">
+        Logística & Gestión de Viajes
+      </h2>
+      <p className="text-sm text-aura-slate max-w-md mb-6 leading-relaxed">
+        Coordinación de vuelos, hoteles 5★ de recuperación, asignaciones de choferes privados y
+        rondas de enfermería 24/7.
       </p>
-      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-800 text-zinc-300 text-xs font-medium border border-white/10">
-        <Clock className="w-3.5 h-3.5 text-emerald-400" />
-        Próximamente disponible
+      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-aura-cream text-aura-navy text-xs font-semibold border border-aura-border">
+        <Clock className="w-3.5 h-3.5 text-aura-gold" />
+        Próxima fase operativa
       </span>
     </div>
   );
 
-  // Selección dinámica de la vista
   const renderContent = () => {
     switch (activeView) {
       case 'usuarios':
@@ -414,7 +489,6 @@ export function AdminDashboard() {
     }
   };
 
-  // Título dinámico para el header principal
   const getHeaderTitle = () => {
     switch (activeView) {
       case 'usuarios':
@@ -431,186 +505,248 @@ export function AdminDashboard() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-black text-white flex selection:bg-emerald-500 selection:text-white font-sans">
-      {/* 1. Sidebar Left */}
-      <aside className="w-64 bg-zinc-950 border-r border-white/10 p-6 flex flex-col justify-between shrink-0">
-        <div>
-          {/* Logo Aura Medical */}
-          <div className="flex items-center gap-2 mb-10 px-2">
-            <span className="text-2xl font-extrabold tracking-widest text-white">AURA</span>
-            <span className="text-[10px] uppercase font-bold tracking-[0.2em] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              Medical
-            </span>
-          </div>
-
-          {/* Nav Links con Interactividad & Estilos Dinámicos */}
-          <nav className="space-y-1.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveView(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-sm'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 ${isActive ? 'text-emerald-400' : 'text-zinc-400'}`} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Sidebar Bottom: Sign Out */}
-        <div className="pt-6 border-t border-white/10">
+  const SidebarContent = (
+    <div className="h-full flex flex-col justify-between p-6">
+      <div>
+        <div className="mb-10 px-1 flex items-center justify-between">
+          <AuraLogo variant="light" size="sm" showTagline />
           <button
-            onClick={handleSignOut}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-all cursor-pointer group"
+            type="button"
+            onClick={() => setIsMobileSidebarOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg text-aura-cream/70 hover:text-aura-cream"
+            aria-label="Cerrar menú lateral"
           >
-            <LogOut className="w-5 h-5 text-zinc-400 group-hover:text-red-400 transition-colors" />
-            <span>Cerrar Sesión</span>
+            <X className="w-5 h-5" />
           </button>
         </div>
+
+        <nav className="space-y-1.5">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeView === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-aura-cream/12 text-aura-cream border border-aura-gold/40 shadow-xs'
+                    : 'text-aura-cream/70 hover:text-aura-cream hover:bg-aura-cream/5'
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 ${isActive ? 'text-aura-gold' : 'text-aura-cream/60'}`}
+                />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="pt-6 border-t border-aura-cream/10">
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-aura-cream/75 hover:text-rose-200 hover:bg-rose-500/15 transition-all cursor-pointer"
+        >
+          <LogOut className="w-4 h-4" />
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-aura-cream text-aura-ink flex selection:bg-aura-jade selection:text-aura-ivory font-sans">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:block w-68 bg-aura-navy border-r border-aura-gold/20 shrink-0">
+        {SidebarContent}
       </aside>
 
-      {/* 2. Main Content Area */}
-      <main className="flex-1 bg-black p-8 overflow-y-auto min-w-0">
+      {/* Mobile Sidebar Drawer */}
+      {isMobileSidebarOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-aura-navy/60 backdrop-blur-xs"
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+          <aside className="relative w-72 max-w-[85vw] bg-aura-navy h-full shadow-2xl z-10">
+            {SidebarContent}
+          </aside>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <main className="flex-1 bg-aura-cream p-5 sm:p-8 overflow-y-auto min-w-0">
         {/* Header Top Bar */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
-          <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
-              {getHeaderTitle()}
-            </h1>
-            <p className="text-sm text-zinc-400 mt-1">
-              Bienvenido al Panel de Control de Aura Medical Travel
-            </p>
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-aura-border">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              className="lg:hidden p-2 rounded-xl bg-aura-ivory border border-aura-border text-aura-navy"
+              aria-label="Abrir navegación"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-aura-navy tracking-tight">
+                {getHeaderTitle()}
+              </h1>
+              <p className="text-xs sm:text-sm text-aura-slate mt-0.5">
+                Centro de Orquestación · AURA Medical Travel
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {/* Search Bar */}
             <div className="relative hidden sm:block">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-aura-slate" />
               <input
                 type="text"
                 placeholder="Buscar paciente, médico..."
-                className="pl-10 pr-4 py-2 bg-zinc-900 border border-white/10 rounded-xl text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none w-64"
+                className="pl-10 pr-4 py-2 bg-aura-ivory border border-aura-border rounded-xl text-xs text-aura-ink placeholder:text-aura-slate/70 focus:border-aura-jade focus:outline-none w-60"
               />
             </div>
 
             {/* Notification Icon */}
-            <button 
+            <button
               type="button"
-              className="p-2.5 rounded-xl bg-zinc-900 border border-white/10 text-zinc-400 hover:text-white transition-colors relative cursor-pointer"
+              className="p-2.5 rounded-xl bg-aura-ivory border border-aura-border text-aura-slate hover:text-aura-navy transition-colors relative cursor-pointer"
               aria-label="Notificaciones"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-aura-jade" />
             </button>
 
             {/* Admin Profile */}
-            <div className="flex items-center gap-3 pl-2 border-l border-white/10">
-              <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold text-xs">
+            <div className="flex items-center gap-2.5 pl-3 border-l border-aura-border">
+              <div className="w-9 h-9 rounded-full bg-aura-navy text-aura-cream border border-aura-gold/40 flex items-center justify-center font-bold text-xs">
                 AD
               </div>
               <div className="hidden sm:block">
-                <p className="text-xs font-semibold text-white">Admin General</p>
-                <p className="text-[11px] text-zinc-400">admin@aura.com</p>
+                <p className="text-xs font-semibold text-aura-navy">Admin General</p>
+                <p className="text-[11px] text-aura-slate">Control Operativo</p>
               </div>
             </div>
           </div>
         </header>
 
-        {/* 3. Renderizado Condicional del Contenido Principal */}
+        {/* Renderizado Condicional del Contenido Principal */}
         {renderContent()}
       </main>
 
       {/* Modal Creación de Usuario */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div 
-            className="absolute inset-0" 
-            onClick={() => setIsModalOpen(false)} 
-            aria-hidden="true" 
+        <div className="fixed inset-0 z-50 bg-aura-navy/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0"
+            onClick={() => setIsModalOpen(false)}
+            aria-hidden="true"
           />
 
-          <div className="relative bg-zinc-950 border border-white/10 rounded-2xl p-8 max-w-md w-full shadow-2xl overflow-hidden z-10">
-            <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="relative bg-aura-ivory border border-aura-gold/40 rounded-3xl p-8 max-w-md w-full shadow-2xl overflow-hidden z-10">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-aura-navy via-aura-gold to-aura-jade" />
 
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
+              className="absolute top-4 right-4 p-2 text-aura-slate hover:text-aura-navy transition-colors rounded-xl hover:bg-aura-cream cursor-pointer"
               aria-label="Cerrar modal"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-3">
-                <UserPlus className="w-6 h-6" />
+            <div className="text-center mb-5">
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-aura-jade/10 border border-aura-jade/20 text-aura-jade mb-3">
+                <UserPlus className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold text-white tracking-tight">Crear Nuevo Usuario</h3>
-              <p className="text-xs text-zinc-400 mt-1">Registra un nuevo actor en la plataforma Aura</p>
+              <h3 className="font-serif text-xl font-semibold text-aura-navy tracking-tight">
+                Crear Nuevo Usuario
+              </h3>
+              <p className="text-xs text-aura-slate mt-1">
+                Registra un nuevo actor en el ecosistema AURA
+              </p>
             </div>
 
-            <form onSubmit={handleCreateUserSubmit} className="space-y-4">
+            {/* Explicit warning about secure backend endpoint */}
+            <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] leading-relaxed flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <span>
+                Pendiente conectar endpoint seguro (Edge Function / n8n). No modifica ni cierra tu
+                sesión actual de administrador.
+              </span>
+            </div>
+
+            {createNotice && (
+              <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-aura-jade text-xs font-medium leading-relaxed">
+                {createNotice}
+              </div>
+            )}
+
+            <form onSubmit={handleCreateUserSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Nombre Completo</label>
+                <label className="block text-xs font-semibold text-aura-navy mb-1">
+                  Nombre Completo
+                </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-aura-slate" />
                   <input
                     type="text"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Ej. Dr. Roberto Gómez"
-                    className="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-white/10 rounded-xl text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-aura-cream border border-aura-border rounded-xl text-sm text-aura-ink placeholder:text-aura-slate/60 focus:border-aura-jade focus:ring-1 focus:ring-aura-jade focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Correo Electrónico</label>
+                <label className="block text-xs font-semibold text-aura-navy mb-1">
+                  Correo Electrónico
+                </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-aura-slate" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="usuario@aura.com"
-                    className="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-white/10 rounded-xl text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all"
+                    placeholder="usuario@auramedicaltravel.com"
+                    className="w-full pl-10 pr-4 py-2.5 bg-aura-cream border border-aura-border rounded-xl text-sm text-aura-ink placeholder:text-aura-slate/60 focus:border-aura-jade focus:ring-1 focus:ring-aura-jade focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Contraseña Temporal</label>
+                <label className="block text-xs font-semibold text-aura-navy mb-1">
+                  Contraseña Temporal
+                </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                  <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-aura-slate" />
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-white/10 rounded-xl text-sm text-white placeholder-zinc-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-aura-cream border border-aura-border rounded-xl text-sm text-aura-ink placeholder:text-aura-slate/60 focus:border-aura-jade focus:ring-1 focus:ring-aura-jade focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Rol de Usuario</label>
+                <label className="block text-xs font-semibold text-aura-navy mb-1">
+                  Rol de Usuario
+                </label>
                 <select
                   value={rol}
                   onChange={(e) => setRol(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-zinc-900 border border-white/10 rounded-xl text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 focus:outline-none transition-all cursor-pointer"
+                  className="w-full px-4 py-2.5 bg-aura-cream border border-aura-border rounded-xl text-sm text-aura-ink focus:border-aura-jade focus:ring-1 focus:ring-aura-jade focus:outline-none cursor-pointer"
                 >
                   <option value="medico">Médico / Especialista</option>
                   <option value="paciente">Paciente</option>
@@ -622,7 +758,7 @@ export function AdminDashboard() {
 
               <button
                 type="submit"
-                className="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-medium w-full py-3 rounded-xl mt-6 transition-colors cursor-pointer shadow-lg shadow-emerald-950/40 text-sm"
+                className="bg-aura-jade hover:bg-aura-jade-hover text-aura-ivory font-semibold w-full py-3 rounded-xl mt-2 transition-colors cursor-pointer shadow-sm text-sm"
               >
                 Guardar Usuario
               </button>

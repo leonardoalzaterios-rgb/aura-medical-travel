@@ -5,6 +5,8 @@ import HeroSection from '../components/HeroSection';
 import TrustBar from '../components/TrustBar';
 import HowItWorks from '../components/HowItWorks';
 import AllInclusiveDetails from '../components/AllInclusiveDetails';
+import LegalTrustSection from '../components/LegalTrustSection';
+import EcosystemSection from '../components/EcosystemSection';
 import MedicalTeam from '../components/MedicalTeam';
 import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
@@ -17,18 +19,22 @@ import LoginModal from '../components/LoginModal';
 export function LandingPage() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
+  const openLogin = () => setIsLoginModalOpen(true);
+
   return (
-    <div className="min-h-screen bg-black text-zinc-100 selection:bg-emerald-500 selection:text-white font-sans antialiased">
-      <Navbar onOpenLogin={() => setIsLoginModalOpen(true)} />
+    <div className="min-h-screen bg-aura-cream text-aura-ink selection:bg-aura-jade selection:text-aura-ivory font-sans antialiased">
+      <Navbar onOpenLogin={openLogin} />
       <main>
-        <HeroSection />
+        <HeroSection onOpenLogin={openLogin} />
         <TrustBar />
         <HowItWorks />
+        <LegalTrustSection />
+        <EcosystemSection onOpenLogin={openLogin} />
         <AllInclusiveDetails />
         <MedicalTeam />
         <Testimonials />
         <FAQ />
-        <FinalCta />
+        <FinalCta onOpenLogin={openLogin} />
         <LeadMagnet />
       </main>
       <Footer />
